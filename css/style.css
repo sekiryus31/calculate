@@ -1,0 +1,665 @@
+/* ===== 共通スタイル ===== */
+
+
+/* .pc-disp{
+  display: inherit;
+}
+.sp-disp{
+  display: none;
+}
+
+@media screen and (max-width: 480px) {
+
+  .pc-disp{
+    display: none;
+  }
+  .sp-disp{
+    display: inherit;
+  }
+
+} */
+body {
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 16px;
+    background: #f5f5f5;
+  }
+  
+  h1 {
+    font-size: 26px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  
+  /* トップページ用 */
+  
+  p.lead {
+    text-align: center;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .cards {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    width: 340px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .card h2 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+  
+  .card p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+  }
+  
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef3ff;
+    color: #335;
+    margin-bottom: 6px;
+  }
+  
+  .btn-area {
+    margin-top: 16px;
+    text-align: right;
+  }
+  
+  a.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #1976d2;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+  }
+  
+  a.btn:hover {
+    background: #145ea5;
+  }
+  
+  .note {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+  }
+  
+  /* ドリル画面共通（足し算／乗除） */
+  
+  body.drill {
+    max-width: 900px;
+    background: #ffffff;
+  }
+  
+  body.drill h1 {
+    /* text-align: left; */
+    margin-bottom: 10px;
+  }
+  
+  .controls {
+    margin-bottom: 16px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fafafa;
+  }
+  
+  .controls input[type="number"] {
+    width: 80px;
+    margin-left: 5px;
+  }
+  
+  .controls button {
+    padding: 6px 12px;
+    margin-left: 8px;
+    cursor: pointer;
+  }
+  
+  ol {
+    padding-left: 0;
+    margin: 0;
+    list-style: none;
+  }
+  
+  li {
+    margin: 6px 0;
+    /* font-size: 14px; */
+    /* font-size: clamp(13px, 1vw, 14px); */
+    font-size: 1rem;
+    list-style: none;
+  }
+
+  .qnum {
+    margin-right: 8px; /* ← お好みで5〜12pxぐらい */
+    display: inline-block;
+  }
+  
+  
+  /* 分数の見た目（上下表示） */
+  
+  .frac {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+  }
+  
+  .frac .top {
+    display: block;
+    padding: 0 2px;
+  }
+  
+  .frac .bottom {
+    display: block;
+    border-top: 1px solid #000;
+    margin-top: -1px;
+    padding: 0 2px;
+  }
+
+  /* 問題リストを2列に */
+  /* #problems-root,
+  #answers-root {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    column-gap: 20px;
+    row-gap: 12px;
+    padding-left: 0;
+    margin-left: 0;
+    list-style: none;
+  }*/
+
+  #problems-root li{
+    list-style: none;
+    margin: 0;
+    min-height: 170px;
+    /* background-color: #d0d0d0; */
+  }
+
+  #answers-root li {
+    list-style: none;
+    margin: 0;
+    min-height: 170px;
+    font-size: 16px;
+  } 
+  
+  /* 答え赤字 */
+  
+  .answer-red {
+    color: red !important;
+    font-weight: bold;
+  }
+  
+  .answer-red .bottom {
+    border-top: 2px solid red !important;
+  }
+  
+  /* 答え欄（ドリル画面） */
+  
+  #answerSection {
+    display: none;
+    margin-top: 0;
+    padding: 12px;
+    border: 1px solid #aaa;
+    border-radius: 6px;
+    background: #fafafa;
+  }
+
+
+/* 印刷専用タイトル */
+.print-title {
+  display: none;
+}
+
+
+  /* 印刷設定：ボタンやコントロール消して、答えは2ページ目から */
+  
+  @media print {
+    button,
+    .controls,
+    .screen-title {
+      display: none !important;
+    }
+  
+    #answerSection {
+      display: block !important;
+      page-break-before: always;
+      margin-top: 15px;
+    }
+
+  }
+  
+
+
+  /* 画面では表示、印刷では非表示 */
+.screen-title {
+  display: block;
+  text-align: center;
+}
+
+@media print {
+  .screen-title {
+    display: inherit !important;
+  }
+}
+
+
+
+@page {
+  margin: 10mm;   /* ここを好みの値に調整。8mm〜12mmくらいが実用的 */
+}
+
+@media print {
+  body {
+    margin: 0;    /* ブラウザ側の自動余白を打ち消す */
+    padding: 0;
+  }
+
+  @page {
+    margin-top: 0;   /* 上の余白。好みで 20〜30mm くらいに調整 */
+    margin-right: 30px;
+    margin-bottom: 0;
+    margin-left: 30px;
+  }
+
+}
+
+
+.page-header-li{
+  display: none;
+}
+
+@media screen and (max-width: 480px) {
+  .cards {
+    display: block;
+  }
+  .card {
+    width: 90%;
+    margin: 50px auto;
+  }
+
+}
+
+
+#top-btn {
+  margin-left: 50px;
+}
+
+
+#top-btn a{
+  text-decoration: none;
+  color: inherit;
+}
+
+
+/* 画面ではフッター非表示 */
+.print-footer {
+  display: none;
+}
+
+/* ページ全体を囲むブロック */
+
+
+
+/* =========================
+   第2章専用レイアウト調整
+   1行1問 ＋ 行間を詰める
+   ========================= */
+
+/* 画面表示：2列grid → 1列に変更 */
+body.chap2 .problem-grid,
+body.chap2 .answer-grid {
+  display: block;              /* gridを解除して1列に */
+}
+
+/* 各問題を1行1問に＆行間を詰める */
+body.chap2 #problems-root li{
+  min-height: 115px;               /* 180/170px を無効化 */
+  line-height: 1.2;            /* 行間をやや詰める（元の約半分イメージ） */
+  margin: 3px 0;               /* 下の余白も少しだけに */
+  font-size: 16px;
+}
+body.chap2 #answers-root li {
+  min-height: 115px;               /* 180/170px を無効化 */
+  line-height: 1.2;            /* 行間をやや詰める（元の約半分イメージ） */
+  margin: 3px 0;               /* 下の余白も少しだけに */
+  font-size: 16px;
+}
+
+@media screen and (max-width: 480px) {
+  body.chap2 #problems-root li,
+  body.chap2 #answers-root li {
+    font-size: 11px;
+    /* min-height: 110px; */
+  }
+}
+/* 印刷時も第2章だけ1列レイアウトを維持 */
+@media print {
+  body.chap2 #problems-root,
+  body.chap2 #answers-root {
+    display: block !important;  /* 印刷時も1列固定 */
+  }
+
+  body.chap2 #problems-root li,
+  body.chap2 #answers-root li {
+    line-height: 1.2;
+    margin: 3px 0;
+    font-size: 16px;
+  }
+
+
+}
+
+
+
+
+@media print {
+  #problems_area h2{
+    display: none !important;
+  }
+
+
+  body.chap2 #problems-root li.print-footer,
+  body.chap2 #answers-root li.print-footer {
+    margin-top: 65px !important;
+  } */
+  .print-footer {
+    display: block;
+    position: fixed;
+    bottom: 20px;
+    right: 0;
+  }
+}
+
+
+
+
+
+
+.problem-grid,
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 12px;
+  padding-left: 0;
+  margin-left: 0;
+  list-style: none;
+}
+
+
+
+
+
+.signature-box {
+  display: none;
+  text-align: right !important;
+}
+
+
+@media print and (min-width: 769px) {
+  .signature-box {
+    position: static;     /* fixed をやめる */
+    margin-top: 5mm;
+    text-align: right;
+  }
+  #answerSection h2{
+    margin-bottom: -35px;
+  }
+}
+
+
+
+
+
+@media screen and (max-width: 480px) {
+  .controls label{
+      display: block;
+  }
+  .controls button {
+      /* padding: 10px 2%; */
+      margin: 10px 2%;
+      cursor: pointer;
+      width: 45%;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: bold;
+      color: #000;
+  }
+  #top-btn {
+      margin-left:  2%;
+  }
+  .problem-grid, .answer-grid {
+    display: inherit;
+  }
+}
+
+
+/* 印刷全体のデフォルト（必要ならここで微修正） */
+@media print {
+  .page-header-li {
+    display: block;
+    text-align: center;
+    font-size: 21px;
+    margin-top: 30px;
+  }
+  .answer-page:first-of-type .answer-header{
+    margin-top: -45px;
+  }
+
+
+
+  .signature-box {
+    display: block !important;
+    font-size: 11pt;
+    white-space: nowrap;
+  }
+
+
+  #problems-root li,
+  #answers-root li {
+    min-height: 170px;
+  }
+
+  /* ★ スマホ端末から印刷する時だけギュッと縮める */
+  body.is-mobile #problems-root li,
+  body.is-mobile #answers-root li {
+    min-height: 150px !important;  /* 好きな値に調整 */
+  }
+  body.is-mobile .signature-box {
+    position: static;        /* fixed を捨てる */
+    margin-top: 0;
+    text-align: right;
+  }
+  body.chap2.is-mobile #problems-root li{
+    min-height: 90px !important;  /* 好きな値に調整 */
+  }
+  body.chap2.is-mobile #answers-root li {
+    min-height: 85px !important;  /* 好きな値に調整 */
+  }
+  
+
+  #problems-root li.page-header-li,
+  #answers-root   li.page-header-li {
+    display: block !important;        /* list-item でもOK */
+    text-align: center;
+    font-size: 15pt;
+    margin: 20px 0 0; 
+    min-height: 35px;
+    padding-top: 0;
+
+    /* ★ ここを追加：グリッド2列ぶち抜きで1行占有させる */
+    grid-column: 1 / -1;
+  }
+
+  /* 1ページ目の最初のヘッダーだけは改ページさせない場合 */
+  #problems-root li.page-header-li:first-of-type,
+  #answers-root  li.page-header-li:first-of-type {
+    margin-top: -50px !important; 
+  }
+
+  /* ★ ヘッダー直下の問題の余白を0にする */
+  #problems li.page-header-li + li.first-on-page,
+  #answers-root  li.page-header-li + li.first-on-page {
+    margin-top: 0 !important;
+  }
+
+}
+
+
+
+@media print {
+
+  .print-page {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    /* 後ろでの改ページは禁止 */
+    break-after: auto;
+    page-break-after: auto;
+  }
+  
+
+  /* ▼ 2ページ目以降だけページの「前で」改ページ */
+  .print-page + .print-page {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .page-header-li {
+    display: block;
+    text-align: center;
+    font-size: 21px;
+    margin-top: 30px;
+    /* ここでは page-break-before は付けない */
+  }
+
+  .answer-page:first-of-type .answer-header {
+    margin-top: -45px;
+  }
+
+  .signature-box {
+    display: block !important;
+    font-size: 11pt;
+    white-space: nowrap;
+  }
+
+  #problems-root li,
+  #answers-root li {
+    min-height: 170px;
+  }
+
+  /* ★ スマホ端末から印刷する時だけギュッと縮める */
+  /* body.is-mobile #problems-root li,
+  body.is-mobile #answers-root li {
+    min-height: 150px !important;
+  } */
+  body.is-mobile .signature-box {
+    position: static;
+    margin-top: 0;
+    text-align: right;
+  }
+  body.chap2.is-mobile #problems-root li,
+  body.chap2.is-mobile #answers-root li {
+    min-height: 90px !important;
+  }
+
+  /* もし li.page-header-li に page-break-before: always が残ってたら削除 */
+  #problems-root li.page-header-li,
+  #answers-root li.page-header-li {
+    display: block !important;
+    text-align: center;
+    font-size: 15pt;
+    margin: 20px 0 0;
+    min-height: 35px;
+    padding-top: 0;
+    grid-column: 1 / -1;
+    /* ※ page-break-before はここには付けない */
+  }
+
+  #problems-root li.page-header-li:first-of-type,
+  #answers-root li.page-header-li:first-of-type {
+    page-break-before: auto;
+    break-before: auto;
+    margin-top: -50px !important;
+  }
+
+  body.chap2 .answer-page {
+    page-break-inside: auto !important;
+  }
+
+  body.chap .answer-page,
+  body.chap .problem-page {
+    page-break-inside: auto !important;
+  }
+}
+
+/* .screen-title{
+  color: red !important;
+
+} */
+
+
+
+@media print and (max-width: 600px) {
+
+ /* ▼▼▼ chap だけに適用 ▼▼▼ */
+  body.chap .answer-grid,
+  body.chap .problem-grid {
+    display: block !important;
+  }
+
+  body.chap .answer-grid li,
+  body.chap .problem-grid li {
+    float: left;
+    width: 50% !important;
+    box-sizing: border-box;
+    margin-bottom: 6px;
+  }
+
+  body.chap .answer-grid li:nth-child(odd),
+  body.chap .problem-grid li:nth-child(odd) {
+    clear: left;
+  }
+
+  /* ページ末尾の float 解除（念のため） */
+  body.chap .answer-page::after,
+  body.chap .problem-page::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  /* ページ分割系は今のまま維持でOKなはず */
+  body.chap .answer-page,
+  body.chap .problem-page {
+    page-break-inside: auto !important;
+  }
+
+  .signature-box {
+    clear: both !important;
+    display: block !important;
+  }
+}

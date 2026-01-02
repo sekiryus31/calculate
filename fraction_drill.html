@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex,nofollow" />
+  <title>分数の四則計算ドリルメーカー</title>
+  <style>
+    body {
+      font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 10px;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+    .controls {
+      margin-bottom: 16px;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .controls label {
+      margin-right: 8px;
+    }
+    input[type="number"] {
+      width: 80px;
+    }
+    button {
+      padding: 6px 12px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    .columns {
+      display: flex;
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .column {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 8px 12px;
+      box-sizing: border-box;
+    }
+    .column h2 {
+      font-size: 18px;
+      margin: 0 0 8px;
+    }
+    ol {
+      padding-left: 1.4em;
+      margin: 0;
+    }
+    li {
+      margin: 6px 0;
+      font-size: 18px;
+    }
+
+    /* 分数の見た目（分子・分母を上下に並べる） */
+    .frac {
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .frac .top {
+      display: block;
+      padding: 0 2px;
+    }
+    .frac .bottom {
+      display: block;
+      border-top: 1px solid #000;
+      margin-top: -2px;
+      padding: 0 2px;
+    }
+
+    /* 印刷用に枠線などを少し抑える場合はここで調整 */
+    @media print {
+      button, .controls {
+        display: none;
+      }
+      body {
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>分数の四則計算ドリルメーカー</h1>
+
+  <div class="controls">
+    <label>
+      問題数：
+      <input id="questionCount" type="number" min="1" max="100" value="20">
+    </label>
+    <button id="generateBtn">問題を生成</button>
+    <span style="margin-left: 8px; font-size: 12px;">※Ctrl+P で印刷できます</span>
+  </div>
+
+  <div class="columns">
+    <div class="column">
+      <h2>問題</h2>
+      <ol id="problems"></ol>
+    </div>
+    <div class="column">
+      <h2>答え</h2>
+      <ol id="answers"></ol>
+    </div>
+  </div>
+
+  <script>
+    // ---- 分数まわりのユーティリティ ----
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b !== 0) {
+        const t = a % b;
+        a = b;
+        b = t;
+      }
+      return a || 1;
+    }
+
+    function simplify(fr) {
+      let n = fr.n;
+      let d = fr.d;
+      if (d < 0) { n = -n; d = -d; }
+      const g = gcd(n, d);
+      return { n: n / g, d: d / g };
+    }
+
+    function frac(n, d) {
+      return simplify({ n, d });
+    }
+
+    function add(a, b) {
+      return simplify({ n: a.n * b.d + b.n * a.d, d: a.d * b.d });
+    }
+    function sub(a, b) {
+      return simplify({ n: a.n * b.d - b.n * a.d, d: a.d * b.d });
+    }
+    function mul(a, b) {
+      return simplify({ n: a.n * b.n, d: a.d * b.d });
+    }
+    function div(a, b) {
+      return simplify({ n: a.n * b.d, d: a.d * b.n });
+    }
+
+    // 分数 → 帯分数HTML（分子・分母を上下表示）
+    function fracToHtml(fr) {
+      fr = simplify(fr);
+      let n = fr.n;
+      const d = fr.d;
+
+      const negative = n < 0;
+      n = Math.abs(n);
+
+      const whole = Math.floor(n / d);
+      const rem = n % d;
+
+      let parts = [];
+
+      if (negative) {
+        parts.push("−"); // マイナス
+      }
+
+      if (whole !== 0) {
+        parts.push(String(whole));
+      }
+
+      if (rem !== 0) {
+        const fracHtml = `
+          <span class="frac">
+            <span class="top">${rem}</span>
+            <span class="bottom">${d}</span>
+          </span>
+        `;
+        if (whole !== 0) {
+          parts.push("&nbsp;" + fracHtml); // 帯分数
+        } else {
+          parts.push(fracHtml); // 真分数
+        }
+      }
+
+      if (whole === 0 && rem === 0) {
+        parts.push("0");
+      }
+
+      return parts.join("");
+    }
+
+    // ランダム分数（0にならない、分母は小さめ）
+    function randFraction(maxWhole = 2) {
+      const dens = [2, 3, 4, 5, 6, 8]; // 小学生向けに分母を制限
+      let den, num;
+
+    while (true) {
+        den = dens[Math.floor(Math.random() * dens.length)];
+        const maxNum = maxWhole * den - 1;
+        num = Math.floor(Math.random() * maxNum) + 1; // 1〜maxNum
+
+        // ★ 1 になる分数は除外
+        if (num === den) continue;
+
+        // ★ 0 はもともと出ない（num >=1）
+        return frac(num, den);
+    }
+    }
+
+    // 1問分の問題と答えを作る
+    function makeOneProblem() {
+      const pattern = Math.floor(Math.random() * 4) + 1; // 1〜4
+      let a, b, c, d, expr, ans;
+
+      if (pattern === 1) {
+        // (a + b + c) × d
+        a = randFraction();
+        b = randFraction();
+        c = randFraction();
+        d = randFraction();
+        expr = `(${fracToHtml(a)} ＋ ${fracToHtml(b)} ＋ ${fracToHtml(c)}) × ${fracToHtml(d)}`;
+        ans = mul(add(add(a, b), c), d);
+
+      } else if (pattern === 2) {
+        // (a − b) × c（a > b にしておく）
+        a = randFraction();
+        b = randFraction();
+        if (a.n * b.d < b.n * a.d) {
+          const tmp = a; a = b; b = tmp;
+        }
+        c = randFraction();
+        expr = `(${fracToHtml(a)} − ${fracToHtml(b)}) × ${fracToHtml(c)}`;
+        ans = mul(sub(a, b), c);
+
+      } else if (pattern === 3) {
+        // (a + b) ÷ c
+        a = randFraction();
+        b = randFraction();
+        c = randFraction();
+        expr = `(${fracToHtml(a)} ＋ ${fracToHtml(b)}) ÷ ${fracToHtml(c)}`;
+        ans = div(add(a, b), c);
+
+      } else {
+        // a ÷ (b − c) （b − c ≠ 0）
+        a = randFraction();
+        b = randFraction();
+        c = randFraction();
+        let diff = sub(b, c);
+        if (diff.n === 0) {
+          c = randFraction();
+          diff = sub(b, c);
+        }
+        expr = `${fracToHtml(a)} ÷ (${fracToHtml(b)} − ${fracToHtml(c)})`;
+        ans = div(a, diff);
+      }
+
+      return { exprHtml: expr, answer: ans };
+    }
+
+    // 生成メイン
+    function generateQuestions() {
+      const countInput = document.getElementById("questionCount");
+      let n = parseInt(countInput.value, 10);
+      if (isNaN(n) || n <= 0) n = 20;
+      if (n > 100) n = 100;
+
+      const problemsOl = document.getElementById("problems");
+      const answersOl = document.getElementById("answers");
+      problemsOl.innerHTML = "";
+      answersOl.innerHTML = "";
+
+      for (let i = 0; i < n; i++) {
+        const { exprHtml, answer } = makeOneProblem();
+        const liQ = document.createElement("li");
+        liQ.innerHTML = `${exprHtml} ＝`;
+        problemsOl.appendChild(liQ);
+
+        const liA = document.createElement("li");
+        liA.innerHTML = `${exprHtml} ＝ ${fracToHtml(answer)}`;
+        answersOl.appendChild(liA);
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", generateQuestions);
+
+    // ページ開いたときに自動で一回生成
+    window.addEventListener("load", generateQuestions);
+  </script>
+  <script src="js/common.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Embed Test</title>
+  <style>
+    body { margin: 0; }
+    iframe { width: 100%; border: 0; display: block; }
+  </style>
+</head>
+<body>
+
+  <iframe
+    id="tf_qg_iframe"
+    src="https://techfield.xyz/services/lic/questions-generate/stg/index.html?cb=1"
+    style="height: 600px;"
+    scrolling="no"
+    loading="lazy">
+  </iframe>
+
+<script>
+(function () {
+  var iframe = document.getElementById("tf_qg_iframe");
+  if (!iframe) return;
+
+  function setH(h) {
+    h = Number(h);
+    if (!isFinite(h) || h <= 0) return;
+    iframe.style.height = (Math.ceil(h) + 40) + "px";
+  }
+
+  window.addEventListener("message", function (e) {
+    // ★まず全部ログ（ここがポイント）
+    // console.log("[parent] message received:", {
+    //   origin: e.origin,
+    //   data: e.data
+    // });
+
+    // （来てるのが確認できたら、下のoriginチェックを戻す）
+    if (e.origin !== "https://techfield.xyz") return;
+
+    var data = e.data || {};
+    if (data.type === "TF_IFRAME_HEIGHT") {
+      // console.log("[parent] height:", data.height);
+      setH(data.height);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
